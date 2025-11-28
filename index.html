@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - 42Style</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Admin Panel - 42Style</h1>
+            <p class="subtitle">Kelola Data Produk dan Kategori</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Summary Cards -->
+        <section class="summary-section">
+            <div class="summary-card">
+                <h3>Total Produk</h3>
+                <p class="summary-value" id="totalProduk">0</p>
+            </div>
+            <div class="summary-card">
+                <h3>Rata-rata Harga</h3>
+                <p class="summary-value" id="rataHarga">Rp. 0</p>
+            </div>
+            <div class="summary-card">
+                <h3>Total Stok</h3>
+                <p class="summary-value" id="totalStok">0</p>
+            </div>
+        </section>
+
+        <!-- Main Content Card -->
+        <section class="main-content">
+            <div class="content-card">
+                <div class="card-header">
+                    <h2>Kelola Kategori</h2>
+                </div>
+
+                <!-- Control Bar -->
+                <div class="control-bar">
+                    <div class="search-container">
+                        <input type="text" id="searchInput" class="search-input" placeholder="Cari produk (nama, kategori, harga)">
+                    </div>
+                    <div class="filter-container">
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="all">Semua Kategori</option>
+                        </select>
+                        <select id="sortSelect" class="filter-select">
+                            <option value="name-asc">Urutkan: Nama A-Z</option>
+                            <option value="name-desc">Urutkan: Nama Z-A</option>
+                            <option value="price-asc">Urutkan: Harga Terendah</option>
+                            <option value="price-desc">Urutkan: Harga Tertinggi</option>
+                            <option value="stock-asc">Urutkan: Stok Terendah</option>
+                            <option value="stock-desc">Urutkan: Stok Tertinggi</option>
+                        </select>
+                    </div>
+                    <button class="btn-add" id="btnAddProduct">+ Tambah Produk</button>
+                </div>
+
+                <!-- Products Table -->
+                <div class="table-container">
+                    <table id="productsTable">
+                        <thead>
+                            <tr>
+                                <th>NO</th>
+                                <th>NAMA PRODUK</th>
+                                <th>KATEGORI</th>
+                                <th>HARGA</th>
+                                <th>STOK</th>
+                                <th>STATUS</th>
+                                <th>AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <!-- Products will be inserted here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Form for Add/Edit Product -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Tambah Produk Baru</h2>
+                <span class="close" id="closeModal">&times;</span>
+            </div>
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="productName">Nama Produk <span class="required">*</span></label>
+                    <input type="text" id="productName" name="productName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productCategory">Kategori <span class="required">*</span></label>
+                    <select id="productCategory" name="productCategory" required>
+                        <option value="">Pilih Kategori</option>
+                        <option value="Kemeja">Kemeja</option>
+                        <option value="Jaket">Jaket</option>
+                        <option value="Celana">Celana</option>
+                        <option value="Sepatu">Sepatu</option>
+                        <option value="Aksesoris">Aksesoris</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="productPrice">Harga (Rp) <span class="required">*</span></label>
+                    <input type="number" id="productPrice" name="productPrice" min="0" step="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Stok per Ukuran <span class="required">*</span></label>
+                    <div class="size-stock-container">
+                        <div class="size-input-group">
+                            <label for="stockS" class="size-label">S</label>
+                            <input type="number" id="stockS" name="stockS" min="0" value="0" required>
+                        </div>
+                        <div class="size-input-group">
+                            <label for="stockM" class="size-label">M</label>
+                            <input type="number" id="stockM" name="stockM" min="0" value="0" required>
+                        </div>
+                        <div class="size-input-group">
+                            <label for="stockL" class="size-label">L</label>
+                            <input type="number" id="stockL" name="stockL" min="0" value="0" required>
+                        </div>
+                        <div class="size-input-group">
+                            <label for="stockXL" class="size-label">XL</label>
+                            <input type="number" id="stockXL" name="stockXL" min="0" value="0" required>
+                        </div>
+                    </div>
+                    <p class="total-stock-display">Total Stok: <span id="totalStockDisplay">0</span></p>
+                </div>
+
+                <div class="form-group">
+                    <label>Status <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="productStatus" value="Aktif" checked>
+                            <span>Aktif</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="productStatus" value="Tidak Aktif">
+                            <span>Tidak Aktif</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="btnCancel">Batal</button>
+                    <button type="submit" class="btn-submit">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Message Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Product Detail Modal -->
+    <div id="productDetailModal" class="modal">
+        <div class="modal-content detail-modal-content">
+            <div class="modal-header detail-modal-header">
+                <h2>Detail Produk</h2>
+                <span class="close" id="closeDetailModal">&times;</span>
+            </div>
+            <div class="detail-modal-body" id="productDetailBody">
+                <!-- Content will be inserted by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteConfirmModal" class="alert-modal">
+        <div class="alert-content delete-confirm-content">
+            <div class="alert-icon delete-icon">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" fill="white"/>
+                </svg>
+            </div>
+            <h2 class="alert-title" id="deleteConfirmTitle">Konfirmasi Hapus</h2>
+            <p class="alert-message" id="deleteConfirmMessage">Apakah Anda yakin ingin menghapus produk ini?</p>
+            <div class="delete-confirm-actions">
+                <button class="delete-confirm-btn delete-btn-cancel" id="deleteCancelBtn">Batal</button>
+                <button class="delete-confirm-btn delete-btn-confirm" id="deleteConfirmBtn">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Alert Modal -->
+    <div id="successAlert" class="alert-modal">
+        <div class="alert-content">
+            <div class="alert-icon success-icon">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="white"/>
+                </svg>
+            </div>
+            <h2 class="alert-title" id="alertTitle">Sukses!</h2>
+            <p class="alert-message" id="alertMessage">Data berhasil disimpan.</p>
+            <button class="alert-btn" id="alertOkBtn">OK</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 42Style. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
